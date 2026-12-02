@@ -6,6 +6,83 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
+
+from flask import Flask, jsonify, request, send_from_directory
+from werkzeug.exceptions import BadRequest
+
+
+
+
+BASE_DIR = Path(__file__).resolve().parent
+CATEGORIES = ("Hardware", "Software", "Network", "Account Access", "Other")
+PRIORITIES = ("Low", "Medium", "High")
+STATUSES = ("Open", "In Progress", "Resolved")
+DEVICES = (
+    "Chromebook",
+    "Staff Laptop",
+    "Classroom Desktop",
+    "Projector",
+    "Interactive Display",
+    "Printer",
+    "Network Equipment",
+)
+TECHNICIANS = (
+    "Alex Rivera",
+    "Jordan Lee",
+    "Morgan Patel",
+    "Casey Nguyen",
+)
+ROOM_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 -]{0,29}$")
+MAX_DESCRIPTION_LENGTH = 2000
+MAX_RESOLUTION_LENGTH = 2000
+
+
+
+
+def create_app(test_config=None):
+    app = Flask(__name__)
+    app.config.from_mapping(
+        DATABASE=str(BASE_DIR / "helpdesk.sqlite3"),
+        JSON_SORT_KEYS=False,
+    )
+    if test_config:
+        app.config.update(test_config)
+    app.logger.setLevel(logging.INFO)
+    initialize_database(app)
+
+
+    @app.get("/")
+    def index():
+        return send_from_directory(BASE_DIR, "index.html")
+
+
+    @app.get("/api/tickets")
+    def list_tickets():
+        filters = {
+            "status": request.args.get("status", "").strip(),
+            "category": request.args.get("category", "").strip(),
+            "priority": request.args.get("priority", "").strip(),
+            "search": request.args.get("search", "").strip(),
+        }
+        for field, values in (
+            ("status", STATUSES),
+            ("category", CATEGORIES),
+            ("priority", PRIORITIES),
+        ):
+            if filters[field] and filters[field] not in values:
+                return validation_error({field: f"Choose a valid {field} filter."})
+
+
+        clauses = []
+        parameters = []
+        for field in ("status", "category", "priority"):import logging
+import random
+import re
+import sqlite3
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+
 from flask import Flask, jsonify, render_template, request
 from werkzeug.exceptions import BadRequest
 
