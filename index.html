@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b55">
+  <title>Northstar High | IT Help Desk</title>
+  <link rel="stylesheet" href="static/style.css">
+  <script>window.HELPDESK_TECHNICIANS = ["Alex Rivera", "Jordan Lee", "Morgan Patel", "Casey Nguyen"];</script>
+  <script src="static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">N</div>
+      <div>
+        <p class="eyebrow">NORTHSTAR HIGH SCHOOL</p>
+        <p class="brand-title">IT Help Desk</p>
+      </div>
+    </div>
+    <div class="header-tools">
+      <div class="role-switch" role="group" aria-label="Choose a view">
+        <button class="role-button" type="button" data-role="user" aria-pressed="true">User</button>
+        <button class="role-button" type="button" data-role="administrator" aria-pressed="false">Administrator</button>
+      </div>
+      <div class="header-note"><span class="online-dot" aria-hidden="true"></span><span id="header-note-text">Submit a request or check its status</span></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow" id="welcome-eyebrow">STAFF SUPPORT</p>
+        <h1>Good day. What can we help with?</h1>
+        <p class="welcome-copy" id="welcome-copy">Report a technology issue or check in on a request. Our school technology team is ready to help.</p>
+      </div>
+      <div class="welcome-icon" aria-hidden="true">✦</div>
+    </section>
+
+    <section class="dashboard" aria-labelledby="dashboard-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" id="dashboard-eyebrow">YOUR REQUESTS</p>
+          <h2 id="dashboard-title">Ticket status</h2>
+        </div>
+        <button class="button button-primary" id="new-ticket-button" type="button"><span aria-hidden="true">＋</span> New ticket</button>
+      </div>
+
+      <div class="stat-grid" id="stat-grid" aria-label="Ticket totals" hidden>
+        <article class="stat-card"><span class="stat-label">All requests</span><strong id="stat-all">—</strong><span class="stat-detail">in the help desk</span></article>
+        <article class="stat-card stat-open"><span class="stat-label">Open</span><strong id="stat-open">—</strong><span class="stat-detail">awaiting a technician</span></article>
+        <article class="stat-card stat-progress"><span class="stat-label">In progress</span><strong id="stat-progress">—</strong><span class="stat-detail">being worked on</span></article>
+        <article class="stat-card stat-resolved"><span class="stat-label">Resolved</span><strong id="stat-resolved">—</strong><span class="stat-detail">successfully completed</span></article>
+      </div>
+
+      <div class="ticket-panel">
+        <p class="role-notice" id="role-notice">This demo shares sample tickets between views; it does not show tickets for a specific signed-in user.</p>
+        <div class="filters" id="ticket-filters">
+          <div class="search-wrap">
+            <label class="sr-only" for="search-filter">Search tickets</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-filter" type="search" placeholder="Search tickets…" autocomplete="off">
+          </div>
+          <label class="sr-only" for="status-filter">Filter by status</label>
+          <select id="status-filter"><option value="">All statuses</option><option>Open</option><option>In Progress</option><option>Resolved</option></select>
+          <label class="sr-only" for="category-filter">Filter by category</label>
+          <select id="category-filter"><option value="">All categories</option><option>Hardware</option><option>Software</option><option>Network</option><option>Account Access</option><option>Other</option></select>
+          <label class="sr-only" for="priority-filter">Filter by priority</label>
+          <select id="priority-filter"><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option></select>
+        </div>
+        <p class="results-line" id="results-line" aria-live="polite"></p>
+        <div id="ticket-list" class="ticket-list" aria-live="polite" aria-busy="true">
+          <div class="loading-state">Loading help desk tickets…</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Northstar High School · Technology Services <span>Fictional demo · Please do not enter sensitive information</span></footer>
+
+  <dialog id="ticket-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading">
+      <div><p class="eyebrow">NORTHSTAR IT SUPPORT</p><h2 id="dialog-title">Create a help request</h2></div>
+      <button class="icon-button" id="close-dialog" type="button" aria-label="Close form">×</button>
+    </div>
+    <p class="dialog-intro">Tell us a little about the issue. Fields marked <span aria-hidden="true">*</span> are required.</p>
+    <div id="form-message" class="form-message" role="alert" hidden></div>
+    <form id="ticket-form" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="room">Room or location <span aria-hidden="true">*</span></label>
+          <input id="room" name="room" type="text" maxlength="30" placeholder="e.g., Room 204" required aria-describedby="room-error">
+          <small class="field-error" id="room-error"></small>
+        </div>
+        <div class="field">
+          <label for="device">Device <span aria-hidden="true">*</span></label>
+          <select id="device" name="device" required aria-describedby="device-error">
+            <option value="">Select a device</option><option>Chromebook</option><option>Staff Laptop</option><option>Classroom Desktop</option><option>Projector</option><option>Interactive Display</option><option>Printer</option><option>Network Equipment</option>
+          </select>
+          <small class="field-error" id="device-error"></small>
+        </div>
+        <div class="field">
+          <label for="category">Category <span aria-hidden="true">*</span></label>
+          <select id="category" name="category" required aria-describedby="category-error">
+            <option value="">Select a category</option><option>Hardware</option><option>Software</option><option>Network</option><option>Account Access</option><option>Other</option>
+          </select>
+          <small class="field-error" id="category-error"></small>
+        </div>
+        <div class="field">
+          <label for="priority">Priority <span aria-hidden="true">*</span></label>
+          <select id="priority" name="priority" required aria-describedby="priority-error">
+            <option value="">Select a priority</option><option>Low</option><option>Medium</option><option>High</option>
+          </select>
+          <small class="field-error" id="priority-error"></small>
+        </div>
+        <div class="field field-wide">
+          <label for="description">Describe the issue <span aria-hidden="true">*</span></label>
+          <textarea id="description" name="description" rows="4" maxlength="2000" placeholder="What were you trying to do? What happened?" required aria-describedby="description-help description-error"></textarea>
+          <div class="field-foot"><small id="description-help">Please do not include passwords or sensitive student information.</small><small class="field-error" id="description-error"></small></div>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancel-dialog" type="button">Cancel</button>
+        <button class="button button-primary" id="submit-ticket" type="submit">Submit request</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="resolution-dialog" aria-labelledby="resolution-title">
+    <form id="resolution-form">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">TICKET UPDATE</p><h2 id="resolution-title">Resolve ticket</h2></div>
+        <button class="icon-button" id="close-resolution-dialog" type="button" aria-label="Close resolution form">X</button>
+      </div>
+      <p class="dialog-intro">Add a brief note describing how the issue was resolved.</p>
+      <div class="field">
+        <label for="resolution-notes">Resolution notes <span aria-hidden="true">*</span></label>
+        <textarea id="resolution-notes" rows="4" maxlength="2000" required></textarea>
+        <small class="field-error" id="resolution-error"></small>
+      </div>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancel-resolution" type="button">Cancel</button>
+        <button class="button button-primary" id="submit-resolution" type="submit">Resolve ticket</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
